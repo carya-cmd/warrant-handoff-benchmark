@@ -4,10 +4,12 @@
   <strong><a href="https://carya-cmd.github.io/warrant-handoff-benchmark/#explore">Compare the handoffs</a></strong> &nbsp; · &nbsp;
   <a href="https://carya-cmd.github.io/warrant-handoff-benchmark/Warrant_Handoff_Protocol.pdf">Protocol PDF</a> &nbsp; · &nbsp;
   <a href="https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/RUNNING.md">Test a model</a> &nbsp; · &nbsp;
-  <a href="https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/CITATION.cff">Cite v1.0.0</a>
+  <a href="https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/CITATION.cff">Cite v1.0.0</a> &nbsp; · &nbsp;
+  <a href="https://carya-cmd.github.io/on-human-modeling/github-research-profile.html">Interactive profile</a> &nbsp; · &nbsp;
+  <a href="https://github.com/carya-cmd/carya-cmd/raw/main/Alexandra_Cary_GitHub_Research_Profile.pdf">Profile PDF</a>
 </p>
 
-[![Verify warrant-handoff-benchmark](https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml) &nbsp; [All 19 experiments and demos](https://carya-cmd.github.io/on-human-modeling/explore.html) · [Research methods and authorship](https://github.com/carya-cmd/carya-cmd/blob/main/METHODOLOGY.md) · [Find a paper’s demo](https://github.com/carya-cmd/carya-cmd/blob/main/zenodo/DEMOS.md)
+[![Verify warrant-handoff-benchmark](https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml) &nbsp; [All 19 experiments and demos](https://carya-cmd.github.io/on-human-modeling/explore.html) · [Research methods](https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/README.md#study-design) · [Find a paper’s demo](https://github.com/carya-cmd/carya-cmd/blob/main/zenodo/DEMOS.md)
 
 **The ticket closed. Did the evidence change?**
 
