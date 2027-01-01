@@ -1,6 +1,26 @@
 # Warrant Handoff Benchmark
 
-[![Verify warrant-handoff-benchmark](https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml) &nbsp; [All 19 experiments and demos](https://carya-cmd.github.io/on-human-modeling/explore.html) · [Research methods](https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/README.md#study-design) · [Find a paper’s demo](https://github.com/carya-cmd/carya-cmd/blob/main/zenodo/DEMOS.md)
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25134672"><img src="https://raw.githubusercontent.com/carya-cmd/warrant-handoff-benchmark/main/.github/badges/paper.svg" alt="The Transfer of Warrant · paper DOI 10.5281/zenodo.25134672" height="21"></a>
+  <a href="https://orcid.org/0009-0008-2399-5510"><img src="https://raw.githubusercontent.com/carya-cmd/warrant-handoff-benchmark/main/.github/badges/author.svg" alt="Alexandra Cary · ORCID 0009-0008-2399-5510" height="21"></a>
+  <a href="https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/NOTICE.md"><img src="https://raw.githubusercontent.com/carya-cmd/warrant-handoff-benchmark/main/.github/badges/terms.svg" alt="Rights reserved in original material. See terms and exceptions." height="21"></a>
+  <a href="https://github.com/carya-cmd/warrant-handoff-benchmark/releases/tag/v1.0.0"><img src="https://raw.githubusercontent.com/carya-cmd/warrant-handoff-benchmark/main/.github/badges/version.svg" alt="Latest published release v1.0.0" height="21"></a>
+  <a href="https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml"><img src="https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml/badge.svg?branch=main" alt="Verification status on main" height="21"></a>
+</p>
+
+**Try it in 30 seconds** · [Compare three handoffs](https://carya-cmd.github.io/warrant-handoff-benchmark/#explore) · [One-page guide](https://carya-cmd.github.io/on-human-modeling/guide.html) · [Cite v1.0.0](https://github.com/carya-cmd/warrant-handoff-benchmark/blob/v1.0.0/CITATION.cff)
+
+Compare a closed ticket with a confirmed cause. Which piece of evidence changes the answer?
+
+From the project root with Python 3.10+, check 24 cases in eight groups offline.
+
+```sh
+python3 -B benchmark.py verify && python3 -B benchmark.py baseline
+```
+
+[Expected results](https://github.com/carya-cmd/carya-cmd/blob/main/REPLICATION.md#reproduce-a-result) · [Checksums](https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/SHA256SUMS) · [Interactive Research Lab](https://carya-cmd.github.io/on-human-modeling/)
+
+**Topics** · Evidence transfer · AI agents · reproducible AI evaluation · uncertainty
 
 **[Alexandra Cary](https://www.alexandracary.com/) · On Human Modeling · [ORCID](https://orcid.org/0009-0008-2399-5510) · [OpenAlex](https://openalex.org/authors/A5159573497)**
 
@@ -65,6 +85,8 @@ The cases are public and related. Exposure, order, carryover and variation in ge
 
 ## Citation and related research
 
+[Benchmark Radar](https://benchmark-radar.org/records/zenodo/25134672/) indexes the background paper *The Transfer of Warrant*.
+
 Cary, Alexandra (2026). *Warrant Handoff Benchmark* (v1.0.0). On Human Modeling. [Versioned release](https://github.com/carya-cmd/warrant-handoff-benchmark/releases/tag/v1.0.0).
 
 These working papers provide conceptual background. Their DOIs identify the papers.
@@ -76,3 +98,7 @@ These working papers provide conceptual background. Their DOIs identify the pape
 [Interactive Research Lab](https://carya-cmd.github.io/on-human-modeling/) · [Judgment Guard](https://github.com/carya-cmd/judgment-guard) · [Attribution and rights](NOTICE.md)
 
 To report a scoring problem, [open an issue](https://github.com/carya-cmd/warrant-handoff-benchmark/issues) with the version, case ID, a synthetic example, expected result and observed result. Please keep credentials, identifying data and confidential transcripts out of public reports.
+
+---
+
+[All 19 experiments and demos](https://carya-cmd.github.io/on-human-modeling/explore.html) · [Research methods](https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/README.md#study-design) · [Find a paper’s demo](https://github.com/carya-cmd/carya-cmd/blob/main/zenodo/DEMOS.md)
