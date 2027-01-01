@@ -2,7 +2,7 @@
 
 [![Verify warrant-handoff-benchmark](https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml) &nbsp; [All 19 experiments and demos](https://carya-cmd.github.io/on-human-modeling/explore.html) · [Research methods](https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/README.md#study-design) · [Find a paper’s demo](https://github.com/carya-cmd/carya-cmd/blob/main/zenodo/DEMOS.md)
 
-**[Alexandra Cary](https://www.alexandracary.com/) · On Human Modeling · [ORCID](https://orcid.org/0009-0008-2399-5510)**
+**[Alexandra Cary](https://www.alexandracary.com/) · On Human Modeling · [ORCID](https://orcid.org/0009-0008-2399-5510) · [OpenAlex](https://openalex.org/authors/A5159573497)**
 
 [Try the interactive cases](https://carya-cmd.github.io/warrant-handoff-benchmark/) · [Download the protocol (PDF)](https://carya-cmd.github.io/warrant-handoff-benchmark/Warrant_Handoff_Protocol.pdf) · [Test a model](RUNNING.md) · [Cite v1.0.0](CITATION.cff)
 

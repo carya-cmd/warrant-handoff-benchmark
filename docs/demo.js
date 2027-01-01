@@ -88,6 +88,13 @@ function explorer(data) {
   };
   $("status").hidden = true;
   $("workbench").hidden = false;
+  // Reopening the selected case does not trigger hashchange. Keep its answers intact.
+  for (const link of document.querySelectorAll('a[href^="#case-"]')) {
+    link.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (link.getAttribute("href") === location.hash) $("explore").scrollIntoView();
+    });
+  }
   window.addEventListener("hashchange",fromURL);
   fromURL();
 }
