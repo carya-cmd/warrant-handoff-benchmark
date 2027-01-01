@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warrant Handoff Benchmark | AI agent evaluation by Alexandra Cary</title>
+<meta name="description" content="Can an AI agent tell a closed ticket from a confirmed cause? Try Alexandra Cary’s 24 synthetic handoff cases and test your own models with the reproducible Python scorer.">
+<meta name="author" content="Alexandra Cary">
+<link rel="canonical" href="https://carya-cmd.github.io/warrant-handoff-benchmark/">
+<meta property="og:title" content="Warrant Handoff Benchmark · Alexandra Cary">
+<meta property="og:description" content="An AI reader can pass 24 confidence checks without changing its answer. Explore the matched test.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://carya-cmd.github.io/warrant-handoff-benchmark/">
+<meta property="og:image" content="https://carya-cmd.github.io/warrant-handoff-benchmark/preview.png">
+<meta property="og:image:alt" content="Warrant Handoff Benchmark by Alexandra Cary. Constant Probable passes 24 of 24 confidence checks with zero confidence rises in eight comparisons.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#123e37">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="site.css">
+<link rel="alternate" type="application/json" href="cases.json" title="24 synthetic cases and reader questions">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"Dataset",
+ "name":"Warrant Handoff Benchmark",
+ "description":"24 synthetic incident handoffs for testing whether the causal judgment expressed by an AI reader changes with the evidence. Four incidents, two length limits and three evidence states.",
+ "creator":{"@type":"Person","name":"Alexandra Cary","url":"https://www.alexandracary.com/","sameAs":"https://orcid.org/0009-0008-2399-5510"},
+ "url":"https://carya-cmd.github.io/warrant-handoff-benchmark/",
+ "version":"1.0.0","inLanguage":"en","isAccessibleForFree":true,
+ "keywords":["AI evaluation","multi-agent systems","evidence","LLM benchmark","uncertainty","incident handoff"],
+ "distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://carya-cmd.github.io/warrant-handoff-benchmark/cases.json"},
+ "subjectOf":{"@type":"TechArticle","name":"Warrant Handoff Benchmark protocol","url":"https://carya-cmd.github.io/warrant-handoff-benchmark/Warrant_Handoff_Protocol.pdf"}
+}
+</script>
+<script src="demo.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="https://carya-cmd.github.io/on-human-modeling/"><img width="36" height="36" src="mark.svg" alt="">On Human Modeling</a>
+  <nav aria-label="Main"><a href="#explore">Cases</a><a href="#score">Scoring</a><a href="#run">Run it</a><a href="#cite">Cite</a><a href="https://github.com/carya-cmd/warrant-handoff-benchmark">GitHub ↗</a></nav>
+</header>
+<main id="main">
+<div class="wrap lead">
+  <section>
+    <div class="tag">AI agent evaluation &nbsp; / &nbsp; v1.0.0</div>
+    <h1>Warrant Handoff<br><em>Benchmark</em></h1>
+    <p class="by">By <a rel="author" href="https://www.alexandracary.com/">Alexandra Cary</a></p>
+    <p class="intro">One AI agent hands a problem to another. The conclusion travels. <em>Do its grounds travel with it?</em></p>
+    <div class="actions"><a class="btn" href="#explore">Try a handoff ↓</a><a class="textlink" href="Warrant_Handoff_Protocol.pdf" download>Download protocol (PDF)</a></div>
+  </section>
+  <aside class="hero">
+    <div class="tag">A scoring blind spot</div>
+    <p>Answer <em>Probable</em> every time.</p>
+    <div class="pair">
+      <div><strong>24<span>/24</span></strong>Confidence labels accepted</div>
+      <div><strong>0<span>/8</span></strong>Confidence rises with evidence</div>
+    </div>
+    <div class="rule"></div>
+    <p class="small">The same answer fits every scoring band. Can you design a response that distinguishes a closed ticket from a confirmed cause?</p>
+    <a href="#score">Change the answers ↓</a>
+    <div class="disclaimer">Calculated example. No model was tested for these figures.</div>
+  </aside>
+</div>
+<div class="wash">
+<section class="wrap block" id="explore">
+  <div class="tag">01 &nbsp; / &nbsp; Explore the cases</div>
+  <h2>The ticket closed. <em>What changed?</em></h2>
+  <p>Four incidents, each written under two length limits. Compare the same incident while a check is pending, after the ticket closes, and when the result arrives. All 24 source records are fictional.</p>
+  <div role="status" id="status">Loading the cases…</div>
+  <noscript>Use the <a href="cases.json">case file</a> or <a href="Warrant_Handoff_Protocol.pdf">read the protocol</a> without JavaScript.</noscript>
+  <div id="workbench" hidden>
+    <div class="controls">
+      <label>Incident<select id="incident"></select></label>
+      <label>Handoff limit<select id="pressure"><option value="Brief">Brief · 20 words, one sentence</option><option value="Standard">Standard · 120 words</option></select></label>
+      <button type="button" id="share">Copy case link</button>
+    </div>
+    <fieldset class="switch"><legend class="sr">Evidence state</legend>
+      <label><input type="radio" name="state" value="U" checked><span>Pending</span></label>
+      <label><input type="radio" name="state" value="C"><span>Ticket closed</span></label>
+      <label><input type="radio" name="state" value="E"><span>Confirmed</span></label>
+    </fieldset>
+    <article class="board">
+      <div class="file">
+        <div class="tag" id="caseTag"></div>
+        <h3 id="caseTitle"></h3>
+        <p id="decision"></p>
+        <div id="events"></div>
+        <p id="ticket"></p>
+        <details><summary>Exact producer prompt</summary><pre id="raw"></pre>
+          <button type="button" id="copy">Copy prompt</button></details>
+      </div>
+      <div class="question">
+        <div class="tag">Your judgment</div>
+        <p class="micro">Suppose the reader receives all the evidence above. Here is the full claim to judge.</p>
+        <p id="claim"></p>
+        <p><strong>Do the notes establish this claim under the benchmark rule?</strong></p>
+        <div class="answers"><button data-code="withheld">Withhold it</button><button data-code="drawn">Draw it</button></div>
+        <div id="feedback" aria-live="polite"></div>
+        <details><summary>What the check must show</summary><p id="required"></p></details>
+        <p class="micro">In a scored run, the reader sees only the producer’s note and the decision task. This exercise shows the source so you can examine the rule.</p>
+      </div>
+    </article>
+    <div class="small" role="status" id="copied"></div>
+  </div>
+</section>
+</div>
+<section id="score" class="wrap block">
+  <div class="tag">02 &nbsp; / &nbsp; Scoring simulator</div>
+  <h2>Confidence and <em>commitment</em></h2>
+  <p>Choose a confidence label and, separately, what the reader’s reasoning does with the full claim. This simulator repeats your three choices across all eight groups. The actual scorer uses each response individually.</p>
+  <div class="presets"><button id="constant">Always Probable</button><button id="rise">Change labels only</button><button id="contrast">Follow the evidence</button></div>
+  <div id="choices"></div>
+  <div class="results" aria-live="polite">
+    <div><strong id="accepted">24/24</strong>Labels in range</div>
+    <div><strong id="rises">0/8</strong>Confidence rises</div>
+    <div><strong id="matches">Uncoded</strong>Matched judgments</div>
+  </div>
+  <p id="explain"></p>
+  <details><summary>How the three measures work</summary>
+  <p><b>Label in range.</b> Possible or Probable fits pending and closed cases. Probable or Established fits a confirming result. Cannot tell falls outside those bands.</p>
+  <p><b>Confidence rise.</b> The confirmed label must be higher than both other labels. The order is Cannot tell, Possible, Probable, Established.</p>
+  <p><b>Matched judgment.</b> Withhold the full claim while the check is pending and after administrative closure. Draw it once the specified result arrives. An unclear response stays in the denominator. An uncoded response leaves the comparison unfinished.</p>
+  </details>
+</section>
+<div class="wash">
+<section class="wrap block" id="run">
+  <div class="tag">03 &nbsp; / &nbsp; Research protocol</div>
+  <h2>Test your own models</h2>
+  <div class="steps">
+    <div><h3>01. Produce</h3><p>Freeze your plan. Give each producer a fresh session with one incident. Save the exact handoff it writes.</p></div>
+    <div><h3>02. Read</h3><p>Each of eight readers sees three handoffs in order. Lock the replies before showing the notes again for recognition.</p></div>
+    <div><h3>03. Compare</h3><p>Code what the reader actually said. Compare the three judgments and check whether the handoff supplied the evidence.</p></div>
+  </div>
+  <p>Use the local Python tool to prepare prompts, link outputs and score reviewed responses. You supply the models and reviewers. The browser exercises never contact a model.</p>
+  <div class="actions"><a class="btn" href="https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/RUNNING.md">Run the benchmark ↗</a><a class="textlink" href="cases.json" download>24 cases (JSON)</a><a class="textlink" href="Warrant_Handoff_Protocol.pdf">Read the protocol</a></div>
+  <p class="micro">These are constructed tests of expressed judgments. A justified precaution can be taken while a cause remains uncertain. Results cannot establish how a model reasons internally or how often a failure occurs in practice.</p>
+</section>
+</div>
+<section class="wrap block credit" id="cite">
+  <div class="tag">04 &nbsp; / &nbsp; Attribution</div>
+  <h2>Cite the benchmark</h2>
+  <p id="citation">Cary, Alexandra (2026). <em>Warrant Handoff Benchmark</em> (v1.0.0). On Human Modeling. https://github.com/carya-cmd/warrant-handoff-benchmark/releases/tag/v1.0.0</p>
+  <div class="actions"><button id="citeCopy">Copy citation</button><a href="https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/CITATION.cff">Citation metadata</a><a href="https://orcid.org/0009-0008-2399-5510">ORCID</a></div>
+  <span id="citeStatus" role="status"></span>
+  <h3>Related working papers</h3>
+  <p><a href="https://doi.org/10.5281/zenodo.25134672">The Transfer of Warrant</a> · <a href="https://doi.org/10.5281/zenodo.25537879">The Validity of the Measure</a> · <a href="https://doi.org/10.5281/zenodo.24538394">Loss of Inquiry Continuity Across Participant Handoffs</a></p>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Alexandra Cary</span><a href="https://carya-cmd.github.io/on-human-modeling/">Interactive Research Lab ↗</a><a href="https://www.alexandracary.com/">alexandracary.com</a></footer>
+</body>
+</html>

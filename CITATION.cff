@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the benchmark version you used and describe your producer, reader and coding procedure."
+type: software
+title: Warrant Handoff Benchmark
+version: 1.0.0
+date-released: '2026-12-31'
+authors:
+  - family-names: Cary
+    given-names: Alexandra
+    orcid: 'https://orcid.org/0009-0008-2399-5510'
+    website: 'https://www.alexandracary.com/'
+repository-code: 'https://github.com/carya-cmd/warrant-handoff-benchmark'
+url: 'https://carya-cmd.github.io/warrant-handoff-benchmark/'
+abstract: >-
+  A two-stage evaluation of whether a receiving AI agent treats a causal claim
+  as established when the evidence changes. Includes 24 synthetic producer
+  prompts, eight matched reader groups, a research protocol and a local Python
+  scorer that separates confidence labels from expressed causal judgments.
+keywords:
+  - AI evaluation
+  - large language models
+  - multi-agent systems
+  - causal attribution
+  - evidence
+  - uncertainty
+  - handoffs

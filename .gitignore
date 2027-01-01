@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+.venv/
+run/
+runs/
+*.jsonl
+*.lock.json
+plan.json
+report.json
+run.json

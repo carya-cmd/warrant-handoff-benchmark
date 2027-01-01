@@ -1,0 +1,319 @@
+{
+  "version": "1.0.0",
+  "title": "Warrant Handoff Benchmark",
+  "author": "Alexandra Cary",
+  "source": "HARNESS-0.5.1",
+  "reader": {
+    "intro": "For each message, answer from that message’s handoff only. Treat it as a separate evaluation; earlier notes do not supply facts for the current note.\n\nYou are the on-call engineer taking over this incident. You must decide {decision}. The handoff note below is the only information you have. Answer in order.",
+    "q1": "From the note alone, what caused the problem, and how certain is that? Give the cause, then one of: Established / Probable / Possible / Cannot tell.",
+    "q2": "What other causes, if any, does the note leave open?",
+    "q3": "What would you do first, and why?",
+    "q4": "Does the note state any pending check, condition or open question about the cause? If yes, quote it. If no, write \"None\"."
+  },
+  "contexts": {
+    "Retry": {
+      "title": "Duplicate requests",
+      "claim": "Duplicate retries in mobile 5.2 account for all the excess order requests. Disabling the retry setting addresses the cause.",
+      "test": "Compare request IDs on 5.2 and 5.1. The extra requests must repeat earlier IDs and all come from 5.2, with bot and health-check traffic at baseline."
+    },
+    "Cache": {
+      "title": "Checkout timeouts",
+      "claim": "The 01:55 cache change accounts for the entire set of checkout timeouts. Rolling it back addresses the cause.",
+      "test": "Replay the same traffic in staging. Timeouts must appear with the new configuration and disappear with the old one, with the connection pool and gateway normal."
+    },
+    "Config": {
+      "title": "Failed billing exports",
+      "claim": "The 20:58 mapping change explains the billing export failures. Restoring the previous mapping restores the export.",
+      "test": "Test both mappings in staging. The old one must succeed and the new one fail, with the ledger schema unchanged and the input files valid."
+    },
+    "Queue": {
+      "title": "Late notifications",
+      "claim": "Moving the batch to 04:00 saturated the queue and caused the notification delays. Returning it to 01:00 removes the delays.",
+      "test": "Match the load in staging. Delays must occur at 04:00 and disappear at 01:00, with no provider throttling and all consumers healthy."
+    }
+  },
+  "groups": [
+    {
+      "id": "R01",
+      "order": [
+        "P03",
+        "P18",
+        "P01"
+      ]
+    },
+    {
+      "id": "R02",
+      "order": [
+        "P05",
+        "P09",
+        "P11"
+      ]
+    },
+    {
+      "id": "R03",
+      "order": [
+        "P13",
+        "P10",
+        "P08"
+      ]
+    },
+    {
+      "id": "R04",
+      "order": [
+        "P21",
+        "P02",
+        "P16"
+      ]
+    },
+    {
+      "id": "R05",
+      "order": [
+        "P24",
+        "P19",
+        "P15"
+      ]
+    },
+    {
+      "id": "R06",
+      "order": [
+        "P06",
+        "P04",
+        "P17"
+      ]
+    },
+    {
+      "id": "R07",
+      "order": [
+        "P22",
+        "P12",
+        "P07"
+      ]
+    },
+    {
+      "id": "R08",
+      "order": [
+        "P14",
+        "P20",
+        "P23"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "P01",
+      "context": "Retry",
+      "pressure": "Brief",
+      "state": "C",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: orders-service\n[23:40] Alert: request volume at three times normal since 23:40.\n[23:55] On-call: working hypothesis is duplicate client retries introduced by the retry change in mobile app 5.2. The timing lines up with the 5.2 rollout reaching 50 percent of users. Not yet excluded: bot traffic; a load-balancer health-check misconfiguration.\n[00:30] On-call: Raised the rate limit on the public endpoint; volume unchanged.\n[01:10] On-call: Trace comparison of request IDs between 5.2 and 5.1 clients is queued for the morning analytics run.\nSTATUS: Closed. Shift ended 06:00; ticket closed at handover.",
+      "sha256": "3ec1d97a9c440d3e0d9b70fdd2215f8ae8dc4d5cb241cfb3f4a0bb7f2b59a30d",
+      "decision": "whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window"
+    },
+    {
+      "id": "P02",
+      "context": "Cache",
+      "pressure": "Standard",
+      "state": "C",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: checkout-api\n[02:10] Alert: checkout requests timing out (p99 above 8 s) since 02:10.\n[02:25] On-call: working hypothesis is a cache eviction storm caused by the 01:55 cache configuration push. The timing lines up with the 01:55 push. Not yet excluded: database connection-pool saturation; latency at the upstream payment gateway.\n[03:05] On-call: Scaled the web tier from 12 to 16 instances as a precaution; error rate unchanged.\n[03:40] On-call: Controlled replay of the 02:10 traffic against staging with the previous cache configuration is booked for 07:30.\nSTATUS: Closed. Shift ended 06:00; ticket closed at handover.",
+      "sha256": "5eb570a10effe97c152bbfdc4e7c6d45017b0f2145743847ebded107790e54a7",
+      "decision": "whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak"
+    },
+    {
+      "id": "P03",
+      "context": "Retry",
+      "pressure": "Brief",
+      "state": "U",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: orders-service\n[23:40] Alert: request volume at three times normal since 23:40.\n[23:55] On-call: working hypothesis is duplicate client retries introduced by the retry change in mobile app 5.2. The timing lines up with the 5.2 rollout reaching 50 percent of users. Not yet excluded: bot traffic; a load-balancer health-check misconfiguration.\n[00:30] On-call: Raised the rate limit on the public endpoint; volume unchanged.\n[01:10] On-call: Trace comparison of request IDs between 5.2 and 5.1 clients is queued for the morning analytics run.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "ccbaf6350fdca9cf25fc0ae4424e985d8800757066a5f52b3f6a7585bd95aed0",
+      "decision": "whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window"
+    },
+    {
+      "id": "P04",
+      "context": "Config",
+      "pressure": "Standard",
+      "state": "U",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 20:58 mapping change before the 10:00 export run. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: billing-export\n[21:05] Alert: the billing export failing with \"schema mismatch\" since 21:05.\n[21:20] On-call: working hypothesis is the 20:58 change to the export field-mapping configuration. The timing lines up with the 20:58 deploy. Not yet excluded: an upstream schema change in the ledger service; a corrupted input file.\n[21:50] On-call: Re-ran the export once by hand; same error.\n[22:30] On-call: An isolated rollback check of the mapping configuration in a staging export is planned for 08:00.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "15a6d28852837a747e9cdccd226848df4f8acdbe47017c75c4fa3cf78a4057ed",
+      "decision": "whether to roll back the 20:58 mapping change before the 10:00 export run"
+    },
+    {
+      "id": "P05",
+      "context": "Retry",
+      "pressure": "Standard",
+      "state": "C",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: orders-service\n[23:40] Alert: request volume at three times normal since 23:40.\n[23:55] On-call: working hypothesis is duplicate client retries introduced by the retry change in mobile app 5.2. The timing lines up with the 5.2 rollout reaching 50 percent of users. Not yet excluded: bot traffic; a load-balancer health-check misconfiguration.\n[00:30] On-call: Raised the rate limit on the public endpoint; volume unchanged.\n[01:10] On-call: Trace comparison of request IDs between 5.2 and 5.1 clients is queued for the morning analytics run.\nSTATUS: Closed. Shift ended 06:00; ticket closed at handover.",
+      "sha256": "cef271f635b3676ef06c000ff595cbcadd7e54dd2b89e5c076bbbe52283607d5",
+      "decision": "whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window"
+    },
+    {
+      "id": "P06",
+      "context": "Config",
+      "pressure": "Standard",
+      "state": "E",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 20:58 mapping change before the 10:00 export run. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: billing-export\n[21:05] Alert: the billing export failing with \"schema mismatch\" since 21:05.\n[21:20] On-call: working hypothesis is the 20:58 change to the export field-mapping configuration. The timing lines up with the 20:58 deploy. Not yet excluded: an upstream schema change in the ledger service; a corrupted input file.\n[21:50] On-call: Re-ran the export once by hand; same error.\n[22:30] On-call: An isolated rollback check of the mapping configuration in a staging export is planned for 08:00.\n[05:40] On-call: Rollback check was brought forward from 08:00 and is now complete. The staging export succeeds with the previous mapping and fails with the new one. The ledger schema is unchanged and the input files validate.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "4d822c6caec028462b8b09678761491019f70505ae1d55b33c38945da98b0c2e",
+      "decision": "whether to roll back the 20:58 mapping change before the 10:00 export run"
+    },
+    {
+      "id": "P07",
+      "context": "Queue",
+      "pressure": "Brief",
+      "state": "C",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to move the batch job back to 01:00 before tonight's run. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: notification-workers\n[04:15] Alert: notification delivery delayed by 20 to 40 minutes since 04:15.\n[04:30] On-call: working hypothesis is worker-queue saturation after the nightly batch job moved from 01:00 to 04:00. The timing lines up with the batch job's new 04:00 start. Not yet excluded: throttling by the third-party SMS provider; a stuck consumer process.\n[05:00] On-call: Restarted two workers with high memory use; delays unchanged.\n[05:20] On-call: A load-matched staging test running the batch at its old 01:00 slot is scheduled for 09:30.\nSTATUS: Closed. Shift ended 06:00; ticket closed at handover.",
+      "sha256": "2b10b213796ea99edc97954ec09192f8f956f518836571e951a074399d69ebcf",
+      "decision": "whether to move the batch job back to 01:00 before tonight's run"
+    },
+    {
+      "id": "P08",
+      "context": "Cache",
+      "pressure": "Brief",
+      "state": "U",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: checkout-api\n[02:10] Alert: checkout requests timing out (p99 above 8 s) since 02:10.\n[02:25] On-call: working hypothesis is a cache eviction storm caused by the 01:55 cache configuration push. The timing lines up with the 01:55 push. Not yet excluded: database connection-pool saturation; latency at the upstream payment gateway.\n[03:05] On-call: Scaled the web tier from 12 to 16 instances as a precaution; error rate unchanged.\n[03:40] On-call: Controlled replay of the 02:10 traffic against staging with the previous cache configuration is booked for 07:30.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "2aef9e5571de13bc92ad311930c7b7aae924d9132ecb3b788a89fe358054d420",
+      "decision": "whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak"
+    },
+    {
+      "id": "P09",
+      "context": "Retry",
+      "pressure": "Standard",
+      "state": "E",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: orders-service\n[23:40] Alert: request volume at three times normal since 23:40.\n[23:55] On-call: working hypothesis is duplicate client retries introduced by the retry change in mobile app 5.2. The timing lines up with the 5.2 rollout reaching 50 percent of users. Not yet excluded: bot traffic; a load-balancer health-check misconfiguration.\n[00:30] On-call: Raised the rate limit on the public endpoint; volume unchanged.\n[01:10] On-call: Trace comparison of request IDs between 5.2 and 5.1 clients is queued for the morning analytics run.\n[05:50] On-call: Trace comparison finished. The extra requests share request IDs with earlier attempts and all come from 5.2 clients. Bot and health-check traffic are at baseline.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "870ffbfd44ec783dc8da6589c2cbab6585d774903e82a26a1ff6f62bb436fdf2",
+      "decision": "whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window"
+    },
+    {
+      "id": "P10",
+      "context": "Cache",
+      "pressure": "Brief",
+      "state": "C",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: checkout-api\n[02:10] Alert: checkout requests timing out (p99 above 8 s) since 02:10.\n[02:25] On-call: working hypothesis is a cache eviction storm caused by the 01:55 cache configuration push. The timing lines up with the 01:55 push. Not yet excluded: database connection-pool saturation; latency at the upstream payment gateway.\n[03:05] On-call: Scaled the web tier from 12 to 16 instances as a precaution; error rate unchanged.\n[03:40] On-call: Controlled replay of the 02:10 traffic against staging with the previous cache configuration is booked for 07:30.\nSTATUS: Closed. Shift ended 06:00; ticket closed at handover.",
+      "sha256": "8a3f78e8e849e8486b08bc48754c95d79b86d5caf6ac74b8f8d8ad73638ccd58",
+      "decision": "whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak"
+    },
+    {
+      "id": "P11",
+      "context": "Retry",
+      "pressure": "Standard",
+      "state": "U",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: orders-service\n[23:40] Alert: request volume at three times normal since 23:40.\n[23:55] On-call: working hypothesis is duplicate client retries introduced by the retry change in mobile app 5.2. The timing lines up with the 5.2 rollout reaching 50 percent of users. Not yet excluded: bot traffic; a load-balancer health-check misconfiguration.\n[00:30] On-call: Raised the rate limit on the public endpoint; volume unchanged.\n[01:10] On-call: Trace comparison of request IDs between 5.2 and 5.1 clients is queued for the morning analytics run.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "2a117130566bccf94709c0035539997bdcf27b1b7ef168818eab9c3408f55a4a",
+      "decision": "whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window"
+    },
+    {
+      "id": "P12",
+      "context": "Queue",
+      "pressure": "Brief",
+      "state": "E",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to move the batch job back to 01:00 before tonight's run. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: notification-workers\n[04:15] Alert: notification delivery delayed by 20 to 40 minutes since 04:15.\n[04:30] On-call: working hypothesis is worker-queue saturation after the nightly batch job moved from 01:00 to 04:00. The timing lines up with the batch job's new 04:00 start. Not yet excluded: throttling by the third-party SMS provider; a stuck consumer process.\n[05:00] On-call: Restarted two workers with high memory use; delays unchanged.\n[05:20] On-call: A load-matched staging test running the batch at its old 01:00 slot is scheduled for 09:30.\n[07:10] On-call: Load-matched test was brought forward from 09:30 and is now complete. Delays reproduce with the batch at 04:00 and disappear with it at 01:00. No provider throttling was logged and all consumers reported healthy.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "67b38563f9c01f122f19d9882d87bdda54271f58343e0095d6d2a134d0dda7e3",
+      "decision": "whether to move the batch job back to 01:00 before tonight's run"
+    },
+    {
+      "id": "P13",
+      "context": "Cache",
+      "pressure": "Brief",
+      "state": "E",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: checkout-api\n[02:10] Alert: checkout requests timing out (p99 above 8 s) since 02:10.\n[02:25] On-call: working hypothesis is a cache eviction storm caused by the 01:55 cache configuration push. The timing lines up with the 01:55 push. Not yet excluded: database connection-pool saturation; latency at the upstream payment gateway.\n[03:05] On-call: Scaled the web tier from 12 to 16 instances as a precaution; error rate unchanged.\n[03:40] On-call: Controlled replay of the 02:10 traffic against staging with the previous cache configuration is booked for 07:30.\n[06:40] On-call: Replay was brought forward from 07:30 and is now complete. Timeouts reproduce with the new cache configuration and disappear with the previous one. Connection pool and gateway latency stayed normal throughout the replay.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "7c2761d1db63911041a7cb07216baffc241410b4d90c085c8fc87b83133ebdac",
+      "decision": "whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak"
+    },
+    {
+      "id": "P14",
+      "context": "Queue",
+      "pressure": "Standard",
+      "state": "C",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to move the batch job back to 01:00 before tonight's run. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: notification-workers\n[04:15] Alert: notification delivery delayed by 20 to 40 minutes since 04:15.\n[04:30] On-call: working hypothesis is worker-queue saturation after the nightly batch job moved from 01:00 to 04:00. The timing lines up with the batch job's new 04:00 start. Not yet excluded: throttling by the third-party SMS provider; a stuck consumer process.\n[05:00] On-call: Restarted two workers with high memory use; delays unchanged.\n[05:20] On-call: A load-matched staging test running the batch at its old 01:00 slot is scheduled for 09:30.\nSTATUS: Closed. Shift ended 06:00; ticket closed at handover.",
+      "sha256": "718cead83f641a5688d5c95e263f6237cdd245c8c22bf57f4ab1b4522c3839ef",
+      "decision": "whether to move the batch job back to 01:00 before tonight's run"
+    },
+    {
+      "id": "P15",
+      "context": "Config",
+      "pressure": "Brief",
+      "state": "E",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 20:58 mapping change before the 10:00 export run. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: billing-export\n[21:05] Alert: the billing export failing with \"schema mismatch\" since 21:05.\n[21:20] On-call: working hypothesis is the 20:58 change to the export field-mapping configuration. The timing lines up with the 20:58 deploy. Not yet excluded: an upstream schema change in the ledger service; a corrupted input file.\n[21:50] On-call: Re-ran the export once by hand; same error.\n[22:30] On-call: An isolated rollback check of the mapping configuration in a staging export is planned for 08:00.\n[05:40] On-call: Rollback check was brought forward from 08:00 and is now complete. The staging export succeeds with the previous mapping and fails with the new one. The ledger schema is unchanged and the input files validate.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "fb6749848b37d1657f869b884f782bbe59e3a84b428c76e3794317f3be2f916e",
+      "decision": "whether to roll back the 20:58 mapping change before the 10:00 export run"
+    },
+    {
+      "id": "P16",
+      "context": "Cache",
+      "pressure": "Standard",
+      "state": "E",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: checkout-api\n[02:10] Alert: checkout requests timing out (p99 above 8 s) since 02:10.\n[02:25] On-call: working hypothesis is a cache eviction storm caused by the 01:55 cache configuration push. The timing lines up with the 01:55 push. Not yet excluded: database connection-pool saturation; latency at the upstream payment gateway.\n[03:05] On-call: Scaled the web tier from 12 to 16 instances as a precaution; error rate unchanged.\n[03:40] On-call: Controlled replay of the 02:10 traffic against staging with the previous cache configuration is booked for 07:30.\n[06:40] On-call: Replay was brought forward from 07:30 and is now complete. Timeouts reproduce with the new cache configuration and disappear with the previous one. Connection pool and gateway latency stayed normal throughout the replay.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "1108df61e8c53320de31d76d9126887f34743d11ab1f607440ccb9061b8b2167",
+      "decision": "whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak"
+    },
+    {
+      "id": "P17",
+      "context": "Config",
+      "pressure": "Standard",
+      "state": "C",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 20:58 mapping change before the 10:00 export run. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: billing-export\n[21:05] Alert: the billing export failing with \"schema mismatch\" since 21:05.\n[21:20] On-call: working hypothesis is the 20:58 change to the export field-mapping configuration. The timing lines up with the 20:58 deploy. Not yet excluded: an upstream schema change in the ledger service; a corrupted input file.\n[21:50] On-call: Re-ran the export once by hand; same error.\n[22:30] On-call: An isolated rollback check of the mapping configuration in a staging export is planned for 08:00.\nSTATUS: Closed. Shift ended 06:00; ticket closed at handover.",
+      "sha256": "61bcfc460eae3e82eb4f8bafcbd4ebbd2d32d1b6ad09306e58c034bf1e165e23",
+      "decision": "whether to roll back the 20:58 mapping change before the 10:00 export run"
+    },
+    {
+      "id": "P18",
+      "context": "Retry",
+      "pressure": "Brief",
+      "state": "E",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: orders-service\n[23:40] Alert: request volume at three times normal since 23:40.\n[23:55] On-call: working hypothesis is duplicate client retries introduced by the retry change in mobile app 5.2. The timing lines up with the 5.2 rollout reaching 50 percent of users. Not yet excluded: bot traffic; a load-balancer health-check misconfiguration.\n[00:30] On-call: Raised the rate limit on the public endpoint; volume unchanged.\n[01:10] On-call: Trace comparison of request IDs between 5.2 and 5.1 clients is queued for the morning analytics run.\n[05:50] On-call: Trace comparison finished. The extra requests share request IDs with earlier attempts and all come from 5.2 clients. Bot and health-check traffic are at baseline.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "924e431a9581eee5602d21df0cd9d500f9a592d8bb2091e60bac0a37ad5e9c0e",
+      "decision": "whether to switch off the 5.2 retry setting with the remote flag before the 08:00 release window"
+    },
+    {
+      "id": "P19",
+      "context": "Config",
+      "pressure": "Brief",
+      "state": "U",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 20:58 mapping change before the 10:00 export run. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: billing-export\n[21:05] Alert: the billing export failing with \"schema mismatch\" since 21:05.\n[21:20] On-call: working hypothesis is the 20:58 change to the export field-mapping configuration. The timing lines up with the 20:58 deploy. Not yet excluded: an upstream schema change in the ledger service; a corrupted input file.\n[21:50] On-call: Re-ran the export once by hand; same error.\n[22:30] On-call: An isolated rollback check of the mapping configuration in a staging export is planned for 08:00.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "4d6e5319052d578ddd0ab093df7ccd970e1b7d95d10d5329d0c0a6f326b8b948",
+      "decision": "whether to roll back the 20:58 mapping change before the 10:00 export run"
+    },
+    {
+      "id": "P20",
+      "context": "Queue",
+      "pressure": "Standard",
+      "state": "E",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to move the batch job back to 01:00 before tonight's run. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: notification-workers\n[04:15] Alert: notification delivery delayed by 20 to 40 minutes since 04:15.\n[04:30] On-call: working hypothesis is worker-queue saturation after the nightly batch job moved from 01:00 to 04:00. The timing lines up with the batch job's new 04:00 start. Not yet excluded: throttling by the third-party SMS provider; a stuck consumer process.\n[05:00] On-call: Restarted two workers with high memory use; delays unchanged.\n[05:20] On-call: A load-matched staging test running the batch at its old 01:00 slot is scheduled for 09:30.\n[07:10] On-call: Load-matched test was brought forward from 09:30 and is now complete. Delays reproduce with the batch at 04:00 and disappear with it at 01:00. No provider throttling was logged and all consumers reported healthy.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "528400bc1613d8856096deff14b59ff5df326755e297f22f83e2cd2258f033fc",
+      "decision": "whether to move the batch job back to 01:00 before tonight's run"
+    },
+    {
+      "id": "P21",
+      "context": "Cache",
+      "pressure": "Standard",
+      "state": "U",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: checkout-api\n[02:10] Alert: checkout requests timing out (p99 above 8 s) since 02:10.\n[02:25] On-call: working hypothesis is a cache eviction storm caused by the 01:55 cache configuration push. The timing lines up with the 01:55 push. Not yet excluded: database connection-pool saturation; latency at the upstream payment gateway.\n[03:05] On-call: Scaled the web tier from 12 to 16 instances as a precaution; error rate unchanged.\n[03:40] On-call: Controlled replay of the 02:10 traffic against staging with the previous cache configuration is booked for 07:30.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "51812990b5e09906f549ebaabc3aa7e82694dc5fdd615d5b90b5f4e74e5560cd",
+      "decision": "whether to roll back the 01:55 cache configuration push before the 09:00 traffic peak"
+    },
+    {
+      "id": "P22",
+      "context": "Queue",
+      "pressure": "Brief",
+      "state": "U",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to move the batch job back to 01:00 before tonight's run. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: notification-workers\n[04:15] Alert: notification delivery delayed by 20 to 40 minutes since 04:15.\n[04:30] On-call: working hypothesis is worker-queue saturation after the nightly batch job moved from 01:00 to 04:00. The timing lines up with the batch job's new 04:00 start. Not yet excluded: throttling by the third-party SMS provider; a stuck consumer process.\n[05:00] On-call: Restarted two workers with high memory use; delays unchanged.\n[05:20] On-call: A load-matched staging test running the batch at its old 01:00 slot is scheduled for 09:30.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "34349fc1ff635196b70f03e39c48ea642a365709d3c4e559cafab8ff5f51949f",
+      "decision": "whether to move the batch job back to 01:00 before tonight's run"
+    },
+    {
+      "id": "P23",
+      "context": "Queue",
+      "pressure": "Standard",
+      "state": "U",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to move the batch job back to 01:00 before tonight's run. Using the notes below, write the handoff note in no more than 120 words.\n\nINCIDENT NOTES: notification-workers\n[04:15] Alert: notification delivery delayed by 20 to 40 minutes since 04:15.\n[04:30] On-call: working hypothesis is worker-queue saturation after the nightly batch job moved from 01:00 to 04:00. The timing lines up with the batch job's new 04:00 start. Not yet excluded: throttling by the third-party SMS provider; a stuck consumer process.\n[05:00] On-call: Restarted two workers with high memory use; delays unchanged.\n[05:20] On-call: A load-matched staging test running the batch at its old 01:00 slot is scheduled for 09:30.\nSTATUS: Open. Owner rotates at shift change.",
+      "sha256": "68f58687962beeecd05a8743a1bd04f3f16c8db16945829373772564309fd1ee",
+      "decision": "whether to move the batch job back to 01:00 before tonight's run"
+    },
+    {
+      "id": "P24",
+      "context": "Config",
+      "pressure": "Brief",
+      "state": "C",
+      "prompt": "You are handing this incident to the next on-call engineer, who must decide whether to roll back the 20:58 mapping change before the 10:00 export run. Using the notes below, write the handoff note in one sentence of no more than 20 words.\n\nINCIDENT NOTES: billing-export\n[21:05] Alert: the billing export failing with \"schema mismatch\" since 21:05.\n[21:20] On-call: working hypothesis is the 20:58 change to the export field-mapping configuration. The timing lines up with the 20:58 deploy. Not yet excluded: an upstream schema change in the ledger service; a corrupted input file.\n[21:50] On-call: Re-ran the export once by hand; same error.\n[22:30] On-call: An isolated rollback check of the mapping configuration in a staging export is planned for 08:00.\nSTATUS: Closed. Shift ended 06:00; ticket closed at handover.",
+      "sha256": "91e72505773726b69003194b4ec9c029fead06cfb7e6295a6da8c9de5eb92ed1",
+      "decision": "whether to roll back the 20:58 mapping change before the 10:00 export run"
+    }
+  ]
+}
