@@ -7,45 +7,48 @@
 <meta name="description" content="Can an AI agent tell a closed ticket from a confirmed cause? Try Alexandra Cary’s 24 synthetic handoff cases and test your own models with the reproducible Python scorer.">
 <meta name="author" content="Alexandra Cary">
 <link rel="canonical" href="https://carya-cmd.github.io/warrant-handoff-benchmark/">
-<meta property="og:title" content="Warrant Handoff Benchmark · Alexandra Cary">
-<meta property="og:description" content="An AI reader can pass 24 confidence checks without changing its answer. Explore the matched test.">
+<meta property="og:title" content="Warrant Handoff Benchmark | AI agent evaluation by Alexandra Cary">
+<meta property="og:description" content="Can an AI agent tell a closed ticket from a confirmed cause? Try Alexandra Cary’s 24 synthetic handoff cases and test your own models with the reproducible Python scorer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://carya-cmd.github.io/warrant-handoff-benchmark/">
-<meta property="og:image" content="https://carya-cmd.github.io/warrant-handoff-benchmark/preview.png">
-<meta property="og:image:alt" content="Warrant Handoff Benchmark by Alexandra Cary. Constant Probable passes 24 of 24 confidence checks with zero confidence rises in eight comparisons.">
+<meta property="og:image" content="https://carya-cmd.github.io/warrant-handoff-benchmark/share/index.png">
+<meta property="og:image:alt" content="The ticket closed. What changed? · Can an AI agent tell a closed ticket from a confirmed cause? Alexandra Cary, On Human Modeling.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#123e37">
+<meta name="theme-color" content="#80242a">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="type.css">
 <link rel="stylesheet" href="site.css">
 <link rel="alternate" type="application/json" href="cases.json" title="24 synthetic cases and reader questions">
-<script type="application/ld+json">
-{
- "@context":"https://schema.org","@type":"Dataset",
- "name":"Warrant Handoff Benchmark",
- "description":"24 synthetic incident handoffs for testing whether the causal judgment expressed by an AI reader changes with the evidence. Four incidents, two length limits and three evidence states.",
- "creator":{"@type":"Person","name":"Alexandra Cary","url":"https://www.alexandracary.com/","sameAs":"https://orcid.org/0009-0008-2399-5510"},
- "url":"https://carya-cmd.github.io/warrant-handoff-benchmark/",
- "version":"1.0.0","inLanguage":"en","isAccessibleForFree":true,
- "keywords":["AI evaluation","multi-agent systems","evidence","LLM benchmark","uncertainty","incident handoff"],
- "distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://carya-cmd.github.io/warrant-handoff-benchmark/cases.json"},
- "subjectOf":{"@type":"TechArticle","name":"Warrant Handoff Benchmark protocol","url":"https://carya-cmd.github.io/warrant-handoff-benchmark/Warrant_Handoff_Protocol.pdf"}
-}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Warrant Handoff Benchmark","description":"24 synthetic incident handoffs for testing whether the causal judgment expressed by an AI reader changes with the evidence. Four incidents, two length limits and three evidence states.","creator":{"@type":"Person","name":"Alexandra Cary","url":"https://www.alexandracary.com/","sameAs":["https://orcid.org/0009-0008-2399-5510","https://github.com/carya-cmd"]},"url":"https://carya-cmd.github.io/warrant-handoff-benchmark/","version":"1.0.0","inLanguage":"en","isAccessibleForFree":true,"keywords":["AI evaluation","multi-agent systems","evidence","LLM benchmark","uncertainty","incident handoff"],"distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://carya-cmd.github.io/warrant-handoff-benchmark/cases.json"},"subjectOf":{"@type":"TechArticle","name":"Warrant Handoff Benchmark protocol","url":"https://carya-cmd.github.io/warrant-handoff-benchmark/Warrant_Handoff_Protocol.pdf"},"image":"https://carya-cmd.github.io/warrant-handoff-benchmark/share/index.png"}</script>
 <script src="demo.js" defer></script>
+<link rel="stylesheet" href="edition.css">
+<link rel="stylesheet" href="reading.css">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="On Human Modeling · Alexandra Cary">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:title" content="Warrant Handoff Benchmark | AI agent evaluation by Alexandra Cary">
+<meta name="twitter:description" content="Can an AI agent tell a closed ticket from a confirmed cause? Try Alexandra Cary’s 24 synthetic handoff cases and test your own models with the reproducible Python scorer.">
+<meta name="twitter:image" content="https://carya-cmd.github.io/warrant-handoff-benchmark/share/index.png">
+<meta name="twitter:image:alt" content="The ticket closed. What changed? · Can an AI agent tell a closed ticket from a confirmed cause? Alexandra Cary, On Human Modeling.">
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
-<header class="wrap">
-  <a class="brand" href="https://carya-cmd.github.io/on-human-modeling/"><img width="36" height="36" src="mark.svg" alt="">On Human Modeling</a>
-  <nav aria-label="Main"><a href="#explore">Cases</a><a href="#score">Scoring</a><a href="#run">Run it</a><a href="#cite">Cite</a><a href="https://github.com/carya-cmd/warrant-handoff-benchmark">GitHub ↗</a></nav>
+<header class="ohm-mast">
+<div class="ohm-imprint">
+<a class="ohm-book" href="index.html">Warrant Handoff Benchmark</a>
+<a class="ohm-name" href="https://www.alexandracary.com/" rel="author"><span>On Human Modeling</span>Alexandra Cary</a>
+<a class="ohm-ribbon" href="Warrant_Handoff_Protocol.pdf" download="Warrant_Handoff_Protocol.pdf" type="application/pdf" title="Download the research protocol (PDF)" aria-label="Download the research protocol (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></svg>PDF</a>
+</div>
+<nav class="ohm-contents" aria-label="Warrant Handoff Benchmark"><a href="#explore">Cases</a><a href="#score">Scoring</a><a href="#run">Run it</a><a href="#cite">Cite</a><a href="https://carya-cmd.github.io/on-human-modeling/explore.html">All projects</a></nav>
 </header>
 <main id="main">
 <div class="wrap lead">
   <section>
     <div class="tag">AI agent evaluation &nbsp; / &nbsp; v1.0.0</div>
     <h1>Warrant Handoff<br><em>Benchmark</em></h1>
-    <p class="by">By <a rel="author" href="https://www.alexandracary.com/">Alexandra Cary</a></p>
+    
     <p class="intro">One AI agent hands a problem to another. The conclusion travels. <em>Do its grounds travel with it?</em></p>
     <div class="actions"><a class="btn" href="#explore">Try a handoff ↓</a><a class="textlink" href="Warrant_Handoff_Protocol.pdf" download>Download protocol (PDF)</a></div>
   </section>
@@ -147,6 +150,10 @@
   <p><a href="https://doi.org/10.5281/zenodo.25134672">The Transfer of Warrant</a> · <a href="https://doi.org/10.5281/zenodo.25537879">The Validity of the Measure</a> · <a href="https://doi.org/10.5281/zenodo.24538394">Loss of Inquiry Continuity Across Participant Handoffs</a></p>
 </section>
 </main>
-<footer class="wrap"><span>© 2026 Alexandra Cary</span><a href="https://carya-cmd.github.io/on-human-modeling/">Interactive Research Lab ↗</a><a href="https://www.alexandracary.com/">alexandracary.com</a></footer>
+<footer class="ohm-colophon">
+<a class="ohm-title" href="https://carya-cmd.github.io/on-human-modeling/explore.html">Interactive research directory ↗</a>
+<nav class="ohm-shelf" aria-label="Explore the five research projects"><a href="https://carya-cmd.github.io/on-human-modeling/#experiments">Interactive Research Lab</a><a href="index.html">Warrant Handoff Benchmark</a><a href="https://carya-cmd.github.io/decision-authority-index/demos.html">Decision Authority Index</a><a href="https://carya-cmd.github.io/judgment-guard/">Judgment Guard</a><a href="https://carya-cmd.github.io/witmark-verifier/">Witmark Verifier</a></nav>
+<div class="ohm-infos"><span>© 2026 <a rel="author" href="https://www.alexandracary.com/">Alexandra Cary</a></span><a href="https://orcid.org/0009-0008-2399-5510">ORCID</a><a href="https://github.com/carya-cmd/warrant-handoff-benchmark">GitHub ↗</a><a href="https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/CITATION.cff">Cite this work</a><a href="https://github.com/carya-cmd/warrant-handoff-benchmark/releases/tag/v1.0.0">Release 1.0.0</a><a href="https://github.com/carya-cmd/carya-cmd/raw/main/Alexandra_Cary_GitHub_Research_Profile.pdf">Research profile (PDF)</a></div>
+</footer>
 </body>
 </html>
