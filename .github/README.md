@@ -7,6 +7,8 @@
   <a href="https://github.com/carya-cmd/warrant-handoff-benchmark/blob/main/CITATION.cff">Cite v1.0.0</a>
 </p>
 
+[![Verify warrant-handoff-benchmark](https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/carya-cmd/warrant-handoff-benchmark/actions/workflows/verify.yml) &nbsp; [All 19 experiments and demos](https://carya-cmd.github.io/on-human-modeling/explore.html) · [Research methods and authorship](https://github.com/carya-cmd/carya-cmd/blob/main/METHODOLOGY.md) · [Find a paper’s demo](https://github.com/carya-cmd/carya-cmd/blob/main/zenodo/DEMOS.md)
+
 **The ticket closed. Did the evidence change?**
 
 An engineer closes an incident at the end of a shift. The test that would identify the cause is still pending. One AI agent writes a handoff. A second must decide what the evidence supports.
